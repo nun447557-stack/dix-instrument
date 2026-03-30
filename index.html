@@ -1,0 +1,1308 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>DIX_INSTRUMENT</title>
+    <style>
+        :root {
+            --primary: #00ff88;
+            --primary-dark: #00cc6a;
+            --primary-glow: rgba(0, 255, 136, 0.5);
+            --bg-dark: #0a0a0a;
+            --bg-card: #111111;
+            --bg-input: #0d0d0d;
+            --border: #1a1a1a;
+            --text: #ffffff;
+            --text-muted: #666666;
+            --danger: #ff0040;
+            --danger-glow: rgba(255, 0, 64, 0.5);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            background: #000000;
+            min-height: 100vh;
+            overflow-x: hidden;
+            position: relative;
+        }
+
+        /* Header */
+        header {
+            background: linear-gradient(180deg, rgba(17, 17, 17, 0.95), rgba(10, 10, 10, 0.95));
+            border-bottom: 1px solid rgba(0, 255, 136, 0.2);
+            padding: 15px 0;
+            box-shadow: 0 5px 30px rgba(0, 255, 136, 0.15);
+            position: relative;
+            z-index: 10;
+        }
+
+        header::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            height: 2px;
+            background: linear-gradient(90deg, transparent, var(--primary), transparent);
+            animation: headerScan 3s ease-in-out infinite;
+        }
+
+        @keyframes headerScan {
+            0%, 100% { opacity: 0.3; }
+            50% { opacity: 1; }
+        }
+
+        .header-content {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .logo-icon {
+            width: 48px;
+            height: 48px;
+            background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.4rem;
+            font-weight: 900;
+            color: var(--bg-dark);
+            box-shadow: 
+                0 0 30px var(--primary-glow),
+                0 0 60px rgba(0, 255, 136, 0.3);
+            animation: logoPulse 3s ease-in-out infinite;
+            position: relative;
+        }
+
+        .logo-icon::before {
+            content: '';
+            position: absolute;
+            inset: -3px;
+            background: inherit;
+            border-radius: inherit;
+            filter: blur(15px);
+            opacity: 0.5;
+            animation: logoGlow 2s ease-in-out infinite;
+        }
+
+        @keyframes logoPulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+        }
+
+        @keyframes logoGlow {
+            0%, 100% { opacity: 0.5; }
+            50% { opacity: 0.8; }
+        }
+
+        .logo-text h1 {
+            color: var(--primary);
+            font-size: 1.4rem;
+            font-weight: 800;
+            letter-spacing: 2px;
+            text-shadow: 0 0 20px rgba(0, 255, 136, 0.5);
+        }
+
+        .logo-text p {
+            color: var(--text-muted);
+            font-size: 0.75rem;
+            margin-top: 2px;
+            letter-spacing: 1px;
+        }
+
+        /* Animated Background */
+        .bg-animation {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 0;
+            overflow: hidden;
+        }
+
+        .bg-particle {
+            position: absolute;
+            width: 4px;
+            height: 4px;
+            background: var(--primary);
+            border-radius: 50%;
+            opacity: 0.3;
+            animation: float 15s infinite;
+        }
+
+        .bg-particle:nth-child(1) { left: 10%; animation-delay: 0s; }
+        .bg-particle:nth-child(2) { left: 20%; animation-delay: 2s; }
+        .bg-particle:nth-child(3) { left: 30%; animation-delay: 4s; }
+        .bg-particle:nth-child(4) { left: 40%; animation-delay: 1s; }
+        .bg-particle:nth-child(5) { left: 50%; animation-delay: 3s; }
+        .bg-particle:nth-child(6) { left: 60%; animation-delay: 5s; }
+        .bg-particle:nth-child(7) { left: 70%; animation-delay: 2s; }
+        .bg-particle:nth-child(8) { left: 80%; animation-delay: 4s; }
+        .bg-particle:nth-child(9) { left: 90%; animation-delay: 1s; }
+
+        @keyframes float {
+            0%, 100% {
+                transform: translateY(100vh) scale(0);
+                opacity: 0;
+            }
+            10% { opacity: 0.5; }
+            90% { opacity: 0.5; }
+            100% {
+                transform: translateY(-100vh) scale(1);
+                opacity: 0;
+            }
+        }
+
+        .bg-grid {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-image: 
+                linear-gradient(rgba(0, 255, 136, 0.03) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(0, 255, 136, 0.03) 1px, transparent 1px);
+            background-size: 50px 50px;
+            pointer-events: none;
+            z-index: 0;
+            animation: gridMove 20s linear infinite;
+        }
+
+        @keyframes gridMove {
+            0% { transform: translate(0, 0); }
+            100% { transform: translate(50px, 50px); }
+        }
+
+        /* Main */
+        main {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 30px 20px 50px;
+            position: relative;
+            z-index: 1;
+        }
+
+        .page-title {
+            text-align: center;
+            margin-bottom: 35px;
+            animation: fadeInDown 0.8s ease-out;
+        }
+
+        @keyframes fadeInDown {
+            from {
+                opacity: 0;
+                transform: translateY(-30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .page-title h2 {
+            color: var(--text);
+            font-size: 1.8rem;
+            margin-bottom: 8px;
+            text-shadow: 0 0 30px rgba(0, 255, 136, 0.4);
+        }
+
+        .page-title p {
+            color: var(--text-muted);
+            font-size: 0.9rem;
+        }
+
+        /* Tabs Container */
+        .tabs-container {
+            background: linear-gradient(145deg, rgba(17, 17, 17, 0.95), rgba(10, 10, 10, 0.95));
+            border: 1px solid rgba(0, 255, 136, 0.2);
+            border-radius: 20px;
+            padding: 30px;
+            box-shadow: 
+                0 0 60px rgba(0, 255, 136, 0.15),
+                0 0 120px rgba(0, 255, 136, 0.08);
+            backdrop-filter: blur(20px);
+            position: relative;
+            overflow: hidden;
+            animation: containerEnter 1s ease-out;
+        }
+
+        @keyframes containerEnter {
+            from {
+                opacity: 0;
+                transform: scale(0.95);
+            }
+            to {
+                opacity: 1;
+                transform: scale(1);
+            }
+        }
+
+        .tabs-container::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: conic-gradient(
+                from 0deg,
+                transparent,
+                rgba(0, 255, 136, 0.08),
+                transparent 30%
+            );
+            animation: borderRotate 10s linear infinite;
+            pointer-events: none;
+        }
+
+        @keyframes borderRotate {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+
+        .tabs-content {
+            position: relative;
+            z-index: 1;
+        }
+
+        .tabs-header {
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+            margin-bottom: 25px;
+            padding-bottom: 20px;
+            border-bottom: 1px solid rgba(0, 255, 136, 0.1);
+        }
+
+        .tab {
+            padding: 12px 22px;
+            background: linear-gradient(145deg, #0d0d0d, #0a0a0a);
+            border: 2px solid #1a1a1a;
+            border-radius: 12px;
+            color: var(--text);
+            font-size: 0.95rem;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            position: relative;
+            overflow: hidden;
+            letter-spacing: 0.5px;
+        }
+
+        .tab::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(
+                90deg,
+                transparent,
+                rgba(0, 255, 136, 0.2),
+                transparent
+            );
+            transition: left 0.5s;
+        }
+
+        .tab:hover {
+            border-color: var(--primary);
+            box-shadow: 
+                0 0 30px rgba(0, 255, 136, 0.3),
+                0 0 60px rgba(0, 255, 136, 0.15);
+            transform: translateY(-4px);
+        }
+
+        .tab:hover::before {
+            left: 100%;
+        }
+
+        .tab.crossed {
+            color: #444;
+            opacity: 0.6;
+        }
+
+        .tab.crossed::after {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 10px;
+            right: 10px;
+            height: 2px;
+            background: linear-gradient(90deg, var(--danger), #ff6680);
+            box-shadow: 0 0 10px var(--danger);
+        }
+
+        .tab.crossed:hover {
+            border-color: #333;
+            box-shadow: none;
+            transform: none;
+        }
+
+        .tab.locked::before {
+            content: '🔒';
+            font-size: 0.85rem;
+            position: relative;
+            left: auto;
+            right: auto;
+            top: auto;
+            background: none;
+            width: auto;
+            height: auto;
+        }
+
+        .tab.active {
+            background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+            color: var(--bg-dark);
+            border-color: var(--primary);
+            box-shadow: 
+                0 0 40px rgba(0, 255, 136, 0.5),
+                0 0 80px rgba(0, 255, 136, 0.3);
+        }
+
+        /* Content Area */
+        .tab-content {
+            background: linear-gradient(145deg, #0a0a0a, #0d0d0d);
+            border-radius: 16px;
+            padding: 35px 25px;
+            text-align: center;
+            min-height: 200px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            border: 1px solid #1a1a1a;
+            animation: contentPulse 4s ease-in-out infinite;
+        }
+
+        @keyframes contentPulse {
+            0%, 100% { 
+                box-shadow: 0 0 30px rgba(0, 255, 136, 0.1);
+            }
+            50% { 
+                box-shadow: 0 0 50px rgba(0, 255, 136, 0.2);
+            }
+        }
+
+        .tab-content h3 {
+            color: var(--primary);
+            font-size: 1.5rem;
+            margin-bottom: 12px;
+            text-shadow: 0 0 20px rgba(0, 255, 136, 0.4);
+        }
+
+        .tab-content p {
+            color: var(--text-muted);
+            font-size: 0.95rem;
+        }
+
+        .tab-content.locked {
+            animation: lockedPulse 2s ease-in-out infinite;
+        }
+
+        @keyframes lockedPulse {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.7; }
+        }
+
+        /* Footer */
+        footer {
+            text-align: center;
+            padding: 30px;
+            color: #333;
+            font-size: 0.75rem;
+            border-top: 1px solid #1a1a1a;
+            margin-top: 40px;
+            letter-spacing: 1px;
+        }
+
+        /* Modal */
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.92);
+            backdrop-filter: blur(10px);
+            justify-content: center;
+            align-items: center;
+            z-index: 1000;
+            padding: 20px;
+            overflow-y: auto;
+        }
+
+        .modal.show {
+            display: flex;
+        }
+
+        .modal-content {
+            background: linear-gradient(145deg, rgba(17, 17, 17, 0.98), rgba(10, 10, 10, 0.98));
+            border: 2px solid var(--primary);
+            border-radius: 20px;
+            padding: 35px 25px;
+            width: 100%;
+            max-width: 450px;
+            max-height: 90vh;
+            overflow-y: auto;
+            box-shadow: 
+                0 0 60px rgba(0, 255, 136, 0.3),
+                0 0 120px rgba(0, 255, 136, 0.15);
+            position: relative;
+            overflow: hidden;
+            animation: modalEnter 0.5s cubic-bezier(0.34, 1.56, 0.64, 1);
+        }
+
+        @keyframes modalEnter {
+            from {
+                opacity: 0;
+                transform: scale(0.9) translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: scale(1) translateY(0);
+            }
+        }
+
+        .modal-content::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: conic-gradient(
+                from 0deg,
+                transparent,
+                rgba(0, 255, 136, 0.1),
+                transparent 30%
+            );
+            animation: borderRotate 8s linear infinite;
+            pointer-events: none;
+        }
+
+        .modal-inner {
+            position: relative;
+            z-index: 1;
+        }
+
+        .modal-header {
+            text-align: center;
+            margin-bottom: 25px;
+        }
+
+        .modal-header h2 {
+            color: var(--primary);
+            font-size: 1.3rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            text-shadow: 0 0 20px rgba(0, 255, 136, 0.4);
+        }
+
+        /* Form Styles */
+        .form-group {
+            margin-bottom: 18px;
+            animation: slideIn 0.5s ease-out forwards;
+            opacity: 0;
+            transform: translateX(-20px);
+        }
+
+        .form-group:nth-child(1) { animation-delay: 0.1s; }
+        .form-group:nth-child(2) { animation-delay: 0.2s; }
+        .form-group:nth-child(3) { animation-delay: 0.3s; }
+        .form-group:nth-child(4) { animation-delay: 0.4s; }
+        .form-group:nth-child(5) { animation-delay: 0.5s; }
+
+        @keyframes slideIn {
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+
+        .form-label {
+            display: block;
+            color: var(--primary);
+            margin-bottom: 8px;
+            font-size: 0.75rem;
+            font-weight: 600;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+        }
+
+        .form-input {
+            width: 100%;
+            padding: 13px 15px;
+            background: linear-gradient(145deg, #0a0a0a, #0d0d0d);
+            border: 2px solid #1a1a1a;
+            border-radius: 10px;
+            color: var(--text);
+            font-size: 1rem;
+            transition: all 0.3s;
+            font-family: inherit;
+        }
+
+        .form-input:focus {
+            outline: none;
+            border-color: var(--primary);
+            box-shadow: 
+                0 0 20px rgba(0, 255, 136, 0.3),
+                0 0 40px rgba(0, 255, 136, 0.15);
+        }
+
+        .form-input::placeholder {
+            color: #333;
+        }
+
+        /* Captcha Box */
+        .captcha-box {
+            background: linear-gradient(145deg, #0a0a0a, #0d0d0d);
+            border: 2px solid #1a1a1a;
+            border-radius: 14px;
+            padding: 20px;
+            margin-bottom: 20px;
+            transition: all 0.3s;
+        }
+
+        .captcha-box:focus-within {
+            border-color: var(--primary);
+            box-shadow: 0 0 30px rgba(0, 255, 136, 0.2);
+        }
+
+        .captcha-question {
+            color: var(--text);
+            font-size: 1.6rem;
+            font-weight: 800;
+            text-align: center;
+            margin-bottom: 15px;
+            letter-spacing: 3px;
+            font-family: 'Courier New', monospace;
+            text-shadow: 0 0 20px rgba(0, 255, 136, 0.3);
+            animation: captchaGlow 2s ease-in-out infinite;
+        }
+
+        @keyframes captchaGlow {
+            0%, 100% { text-shadow: 0 0 20px rgba(0, 255, 136, 0.3); }
+            50% { text-shadow: 0 0 40px rgba(0, 255, 136, 0.6); }
+        }
+
+        .captcha-input {
+            width: 100%;
+            padding: 13px;
+            background: linear-gradient(145deg, #0d0d0a, #0a0a0d);
+            border: 2px solid #1a1a1a;
+            border-radius: 10px;
+            color: var(--text);
+            font-size: 1.1rem;
+            text-align: center;
+            transition: all 0.3s;
+            font-family: 'Courier New', monospace;
+            letter-spacing: 2px;
+        }
+
+        .captcha-input:focus {
+            outline: none;
+            border-color: var(--primary);
+            box-shadow: 
+                0 0 20px rgba(0, 255, 136, 0.3),
+                0 0 40px rgba(0, 255, 136, 0.15);
+        }
+
+        .captcha-error {
+            color: var(--danger);
+            font-size: 0.85rem;
+            margin-top: 10px;
+            display: none;
+            text-align: center;
+        }
+
+        /* Policy Container */
+        .policy-container {
+            background: linear-gradient(145deg, #0a0a0a, #0d0d0d);
+            border: 2px solid #1a1a1a;
+            border-radius: 14px;
+            padding: 18px;
+            margin-bottom: 18px;
+            transition: all 0.3s;
+        }
+
+        .policy-container:hover {
+            border-color: rgba(0, 255, 136, 0.3);
+        }
+
+        .policy-title {
+            color: var(--text);
+            font-size: 0.9rem;
+            font-weight: 700;
+            margin-bottom: 12px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            letter-spacing: 0.5px;
+        }
+
+        .policy-text {
+            color: var(--text-muted);
+            font-size: 0.8rem;
+            line-height: 1.6;
+            margin-bottom: 15px;
+            background: rgba(255, 0, 64, 0.05);
+            padding: 12px;
+            border-radius: 10px;
+            border-left: 3px solid var(--danger);
+        }
+
+        .policy-checkbox-container {
+            display: flex;
+            align-items: flex-start;
+            gap: 12px;
+        }
+
+        .policy-checkbox {
+            width: 22px;
+            height: 22px;
+            min-width: 22px;
+            border: 2px solid #2a2a2a;
+            border-radius: 6px;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+            background: linear-gradient(145deg, #0d0d0d, #0a0a0a);
+            margin-top: 2px;
+        }
+
+        .policy-checkbox:hover {
+            border-color: var(--primary);
+            box-shadow: 0 0 15px rgba(0, 255, 136, 0.3);
+            transform: scale(1.1);
+        }
+
+        .policy-checkbox.checked {
+            background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+            border-color: var(--primary);
+            box-shadow: 
+                0 0 20px rgba(0, 255, 136, 0.5),
+                0 0 40px rgba(0, 255, 136, 0.3);
+        }
+
+        .policy-checkbox.checked::after {
+            content: '✓';
+            color: var(--bg-dark);
+            font-weight: 900;
+            font-size: 1rem;
+        }
+
+        .policy-label {
+            color: var(--text);
+            font-size: 0.8rem;
+            line-height: 1.5;
+            cursor: pointer;
+            user-select: none;
+        }
+
+        .policy-label strong {
+            color: var(--danger);
+            text-shadow: 0 0 10px rgba(255, 0, 64, 0.3);
+        }
+
+        /* Modal Buttons */
+        .modal-buttons {
+            display: flex;
+            gap: 12px;
+            margin-top: 20px;
+        }
+
+        .modal-btn {
+            flex: 1;
+            padding: 14px;
+            border: none;
+            border-radius: 12px;
+            font-size: 0.9rem;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .modal-btn-ok {
+            background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+            color: var(--bg-dark);
+        }
+
+        .modal-btn-ok:hover {
+            transform: translateY(-3px);
+            box-shadow: 
+                0 10px 40px rgba(0, 255, 136, 0.5),
+                0 20px 80px rgba(0, 255, 136, 0.3);
+        }
+
+        .modal-btn-cancel {
+            background: linear-gradient(145deg, #1a1a1a, #0d0d0d);
+            color: var(--text);
+            border: 2px solid #2a2a2a;
+        }
+
+        .modal-btn-cancel:hover {
+            background: linear-gradient(145deg, #222, #111);
+            border-color: #333;
+            transform: translateY(-3px);
+        }
+
+        .error-msg {
+            color: var(--danger);
+            font-size: 0.85rem;
+            margin-top: 12px;
+            display: none;
+            text-align: center;
+        }
+
+        /* Corner Decorations */
+        .corner {
+            position: absolute;
+            width: 20px;
+            height: 20px;
+            border: 2px solid var(--primary);
+            opacity: 0.5;
+            pointer-events: none;
+        }
+
+        .corner-tl { top: 12px; left: 12px; border-right: none; border-bottom: none; }
+        .corner-tr { top: 12px; right: 12px; border-left: none; border-bottom: none; }
+        .corner-bl { bottom: 12px; left: 12px; border-right: none; border-top: none; }
+        .corner-br { bottom: 12px; right: 12px; border-left: none; border-top: none; }
+
+        .corner {
+            animation: cornerPulse 3s ease-in-out infinite;
+        }
+
+        @keyframes cornerPulse {
+            0%, 100% { opacity: 0.3; transform: scale(1); }
+            50% { opacity: 0.7; transform: scale(1.1); }
+        }
+
+        /* Scan Line */
+        .scan-line {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 2px;
+            background: linear-gradient(
+                90deg,
+                transparent,
+                var(--primary),
+                transparent
+            );
+            animation: scan 5s ease-in-out infinite;
+            pointer-events: none;
+            opacity: 0.3;
+        }
+
+        @keyframes scan {
+            0%, 100% { top: 0%; opacity: 0; }
+            10% { opacity: 0.3; }
+            90% { opacity: 0.3; }
+            100% { top: 100%; opacity: 0; }
+        }
+
+        /* Mobile Optimizations */
+        @media (max-width: 480px) {
+            .header-content {
+                padding: 0 15px;
+            }
+
+            .logo-icon {
+                width: 42px;
+                height: 42px;
+                font-size: 1.2rem;
+            }
+
+            .logo-text h1 {
+                font-size: 1.2rem;
+            }
+
+            main {
+                padding: 20px 15px 40px;
+            }
+
+            .page-title h2 {
+                font-size: 1.5rem;
+            }
+
+            .tabs-container {
+                padding: 25px 20px;
+            }
+
+            .tab {
+                padding: 11px 18px;
+                font-size: 0.9rem;
+            }
+
+            .modal-content {
+                padding: 30px 20px;
+                max-height: 95vh;
+            }
+
+            .modal-header h2 {
+                font-size: 1.2rem;
+            }
+
+            .form-input {
+                font-size: 16px; /* Prevents zoom on iOS */
+            }
+
+            .modal-buttons {
+                flex-direction: column;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Background Effects -->
+    <div class="bg-grid"></div>
+    <div class="bg-animation">
+        <div class="bg-particle"></div>
+        <div class="bg-particle"></div>
+        <div class="bg-particle"></div>
+        <div class="bg-particle"></div>
+        <div class="bg-particle"></div>
+        <div class="bg-particle"></div>
+        <div class="bg-particle"></div>
+        <div class="bg-particle"></div>
+        <div class="bg-particle"></div>
+    </div>
+
+    <header>
+        <div class="header-content">
+            <div class="logo">
+                <div class="logo-icon">DI</div>
+                <div class="logo-text">
+                    <h1>DIX_INSTRUMENT</h1>
+                    <p>СИСТЕМА БЕЗОПАСНОСТИ</p>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <main>
+        <div class="page-title">
+            <h2>СПИСОК УЧАСТНИКОВ</h2>
+            <p>ВЫБЕРИТЕ УЧАСТНИКА ДЛЯ ПРОСМОТРА</p>
+        </div>
+
+        <div class="tabs-container">
+            <div class="corner corner-tl"></div>
+            <div class="corner corner-tr"></div>
+            <div class="corner corner-bl"></div>
+            <div class="corner corner-br"></div>
+            <div class="scan-line"></div>
+
+            <div class="tabs-content">
+                <div class="tabs-header">
+                    <div class="tab locked" data-name="Арина">Арина</div>
+                    <div class="tab locked" data-name="Рома">Рома</div>
+                    <div class="tab crossed">Настя</div>
+                    <div class="tab crossed">Лера</div>
+                    <div class="tab crossed">Дима</div>
+                </div>
+
+                <div class="tab-content" id="tabContent">
+                    <h3>👋 ДОБРО ПОЖАЛОВАТЬ</h3>
+                    <p>ВЫБЕРИТЕ УЧАСТНИКА ИЗ СПИСКА</p>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <footer>
+        © 2026 DIX_INSTRUMENT • СИСТЕМА БЕЗОПАСНОСТИ АКТИВНА
+    </footer>
+
+    <!-- Verification Modal -->
+    <div class="modal" id="verifyModal">
+        <div class="modal-content">
+            <div class="corner corner-tl"></div>
+            <div class="corner corner-tr"></div>
+            <div class="corner corner-bl"></div>
+            <div class="corner corner-br"></div>
+            <div class="scan-line"></div>
+
+            <div class="modal-inner">
+                <div class="modal-header">
+                    <h2>🛡️ ПРОВЕРКА БЕЗОПАСНОСТИ</h2>
+                </div>
+
+                <!-- Captcha 1: Math -->
+                <div class="captcha-box">
+                    <div class="captcha-question" id="captchaQuestion">56 - 34 = ?</div>
+                    <input type="number" class="captcha-input" id="captchaInput" placeholder="ВАШ ОТВЕТ">
+                    <p class="captcha-error" id="captchaError">НЕВЕРНЫЙ ОТВЕТ!</p>
+                </div>
+
+                <!-- Captcha 2: Bot Confirmation -->
+                <div class="policy-container">
+                    <div class="policy-title">
+                        <span>🤖</span> ПОДТВЕРЖДЕНИЕ ЧТО ВЫ НЕ РОБОТ
+                    </div>
+                    <div class="policy-checkbox-container">
+                        <div class="policy-checkbox" id="botCheckbox"></div>
+                        <label class="policy-label" for="botCheckbox">
+                            Я ПОДТВЕРЖДАЮ, ЧТО Я НЕ РОБОТ И ПРОХОЖУ ПРОВЕРКУ <strong>2 БОТАМИ</strong>
+                        </label>
+                    </div>
+                </div>
+
+                <!-- Policy -->
+                <div class="policy-container">
+                    <div class="policy-title">
+                        <span>📋</span> ПОЛИТИКА КОНФИДЕНЦИАЛЬНОСТИ
+                    </div>
+                    <p class="policy-text">
+                        ⚠️ <strong>ВНИМАНИЕ:</strong> ПРИ ПОДТВЕРЖДЕНИИ ВЫ СОГЛАШАЕТЕСЬ НА СБОР ВАШЕЙ ИНФОРМАЦИИ И ПРОВЕРКУ ВАС 2 БОТАМИ. 
+                        ВСЕ ДАННЫЕ БУДУТ ЗАПИСАНЫ И ПРОАНАЛИЗИРОВАНЫ СИСТЕМАМИ БЕЗОПАСНОСТИ DIX_INSTRUMENT.
+                    </p>
+                    <div class="policy-checkbox-container">
+                        <div class="policy-checkbox" id="policyCheckbox"></div>
+                        <label class="policy-label" for="policyCheckbox">
+                            Я ПРИНИМАЮ ПОЛИТИКУ И СОГЛАСЕН НА <strong>СБОР ИНФОРМАЦИИ</strong>
+                        </label>
+                    </div>
+                </div>
+
+                <div class="modal-buttons">
+                    <button class="modal-btn modal-btn-cancel" id="cancelBtn">ОТМЕНА</button>
+                    <button class="modal-btn modal-btn-ok" id="verifyBtn">ПОДТВЕРДИТЬ</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Data Form Modal -->
+    <div class="modal" id="dataModal">
+        <div class="modal-content">
+            <div class="corner corner-tl"></div>
+            <div class="corner corner-tr"></div>
+            <div class="corner corner-bl"></div>
+            <div class="corner corner-br"></div>
+            <div class="scan-line"></div>
+
+            <div class="modal-inner">
+                <div class="modal-header">
+                    <h2>📝 ДАННЫЕ ДЛЯ ПРОВЕРКИ</h2>
+                </div>
+
+                <p style="color: var(--text-muted); font-size: 0.85rem; text-align: center; margin-bottom: 20px; line-height: 1.6;">
+                    ЗАПОЛНИТЕ ДАННЫЕ ДЛЯ ПРОВЕРКИ<br>
+                    ИНФОРМАЦИЯ БУДЕТ ОТПРАВЛЕНА ГРУППИРОВКЕ <strong style="color: var(--primary);">DIX</strong>
+                </p>
+
+                <form id="dataForm">
+                    <div class="form-group">
+                        <label class="form-label">ИМЯ / ФАМИЛИЯ</label>
+                        <input type="text" class="form-input" id="fullName" placeholder="Иван Иванов" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label class="form-label">ГОРОД ПРОЖИВАНИЯ</label>
+                        <input type="text" class="form-input" id="city" placeholder="Москва" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label class="form-label">ВОЗРАСТ</label>
+                        <input type="number" class="form-input" id="age" placeholder="18" required min="1" max="100">
+                    </div>
+
+                    <div class="form-group">
+                        <label class="form-label">ДОПОЛНИТЕЛЬНО</label>
+                        <input type="text" class="form-input" id="additional" placeholder="Комментарий (необязательно)">
+                    </div>
+
+                    <button type="submit" class="modal-btn modal-btn-ok" id="sendDataBtn" style="width: 100%; margin-top: 10px;">
+                        📤 ОТПРАВИТЬ ДАННЫЕ
+                    </button>
+                </form>
+
+                <div class="status" id="dataStatus" style="margin-top: 15px; padding: 12px; border-radius: 10px; text-align: center; display: none; font-size: 0.85rem;"></div>
+
+                <button class="modal-btn modal-btn-cancel" id="closeDataBtn" style="width: 100%; margin-top: 12px;">
+                    ОТМЕНА
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Password Modal -->
+    <div class="modal" id="passwordModal">
+        <div class="modal-content">
+            <div class="corner corner-tl"></div>
+            <div class="corner corner-tr"></div>
+            <div class="corner corner-bl"></div>
+            <div class="corner corner-br"></div>
+            <div class="scan-line"></div>
+
+            <div class="modal-inner">
+                <div class="modal-header">
+                    <h2>🔐 ВВЕДИТЕ ПАРОЛЬ</h2>
+                </div>
+                <input type="password" class="captcha-input" id="passwordInput" placeholder="ПАРОЛЬ ДОСТУПА" style="margin-bottom: 15px;">
+                <p class="error-msg" id="errorMsg">НЕВЕРНЫЙ ПАРОЛЬ!</p>
+                <div class="modal-buttons">
+                    <button class="modal-btn modal-btn-cancel" id="cancelPwdBtn">ОТМЕНА</button>
+                    <button class="modal-btn modal-btn-ok" id="okPwdBtn">ВОЙТИ</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const PASSWORD = '66344_DIX';
+        let captchaAnswer = 0;
+        let botConfirmed = false;
+        let policyAccepted = false;
+
+        // Generate math captcha
+        function generateCaptcha() {
+            const num1 = Math.floor(Math.random() * 50) + 10;
+            const num2 = Math.floor(Math.random() * num1);
+            captchaAnswer = num1 - num2;
+            document.getElementById('captchaQuestion').textContent = num1 + ' - ' + num2 + ' = ?';
+            document.getElementById('captchaInput').value = '';
+            document.getElementById('captchaError').style.display = 'none';
+        }
+
+        // Open verification modal on page load
+        window.addEventListener('load', function() {
+            setTimeout(function() {
+                document.getElementById('verifyModal').classList.add('show');
+                generateCaptcha();
+            }, 800);
+        });
+
+        // Captcha input
+        document.getElementById('captchaInput').addEventListener('keypress', function(e) {
+            if (e.key === 'Enter') verifyCaptcha();
+        });
+
+        // Bot checkbox
+        document.getElementById('botCheckbox').addEventListener('click', function() {
+            this.classList.toggle('checked');
+            botConfirmed = this.classList.contains('checked');
+        });
+
+        // Policy checkbox
+        document.getElementById('policyCheckbox').addEventListener('click', function() {
+            this.classList.toggle('checked');
+            policyAccepted = this.classList.contains('checked');
+        });
+
+        // Verify button
+        document.getElementById('verifyBtn').addEventListener('click', function() {
+            let valid = true;
+
+            // Check captcha
+            const userAnswer = parseInt(document.getElementById('captchaInput').value);
+            if (isNaN(userAnswer) || userAnswer !== captchaAnswer) {
+                document.getElementById('captchaError').style.display = 'block';
+                document.getElementById('captchaInput').classList.add('shake');
+                setTimeout(() => document.getElementById('captchaInput').classList.remove('shake'), 300);
+                valid = false;
+            }
+
+            // Check bot confirmation
+            if (!botConfirmed) {
+                document.getElementById('botCheckbox').classList.add('shake');
+                setTimeout(() => document.getElementById('botCheckbox').classList.remove('shake'), 300);
+                valid = false;
+            }
+
+            // Check policy
+            if (!policyAccepted) {
+                document.getElementById('policyCheckbox').classList.add('shake');
+                setTimeout(() => document.getElementById('policyCheckbox').classList.remove('shake'), 300);
+                valid = false;
+            }
+
+            if (valid) {
+                document.getElementById('verifyModal').classList.remove('show');
+                // Show data form after verification
+                setTimeout(() => {
+                    document.getElementById('dataModal').classList.add('show');
+                }, 300);
+            }
+        });
+
+        function verifyCaptcha() {
+            const userAnswer = parseInt(document.getElementById('captchaInput').value);
+            if (userAnswer === captchaAnswer) {
+                document.getElementById('verifyModal').classList.remove('show');
+                setTimeout(() => {
+                    document.getElementById('dataModal').classList.add('show');
+                }, 300);
+            } else {
+                document.getElementById('captchaError').style.display = 'block';
+                generateCaptcha();
+            }
+        }
+
+        // Data form submission
+        document.getElementById('dataForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+
+            const sendBtn = document.getElementById('sendDataBtn');
+            const statusDiv = document.getElementById('dataStatus');
+
+            sendBtn.disabled = true;
+            sendBtn.innerHTML = '⏳ ОТПРАВКА...';
+
+            const formData = new FormData();
+            formData.append('access_key', 'fb6537e6-baf4-46d2-94d4-0c1996c0b352');
+            formData.append('full_name', document.getElementById('fullName').value);
+            formData.append('city', document.getElementById('city').value);
+            formData.append('age', document.getElementById('age').value);
+            formData.append('additional', document.getElementById('additional').value);
+            formData.append('subject', '📋 Новые данные для проверки - DIX_INSTRUMENT');
+
+            fetch('https://api.web3forms.com/submit', {
+                method: 'POST',
+                body: formData
+            })
+            .then(response => response.json())
+            .then(data => {
+                if (data.success) {
+                    statusDiv.textContent = '✅ ДАННЫЕ ОТПРАВЛЕНЫ! ОЖИДАЙТЕ ПРОВЕРКИ.';
+                    statusDiv.className = 'status success';
+                    statusDiv.style.display = 'block';
+                    statusDiv.style.background = 'linear-gradient(135deg, rgba(0, 255, 136, 0.15), rgba(0, 204, 106, 0.1))';
+                    statusDiv.style.border = '1px solid var(--primary)';
+                    statusDiv.style.color = 'var(--primary)';
+                    document.getElementById('dataForm').reset();
+                    
+                    setTimeout(() => {
+                        document.getElementById('dataModal').classList.remove('show');
+                        statusDiv.style.display = 'none';
+                    }, 3000);
+                } else {
+                    statusDiv.textContent = '❌ ОШИБКА: ' + data.message;
+                    statusDiv.className = 'status error';
+                    statusDiv.style.display = 'block';
+                    statusDiv.style.background = 'linear-gradient(135deg, rgba(255, 0, 64, 0.15), rgba(255, 64, 128, 0.1))';
+                    statusDiv.style.border = '1px solid var(--danger)';
+                    statusDiv.style.color = 'var(--danger)';
+                }
+            })
+            .catch(error => {
+                statusDiv.textContent = '❌ ОШИБКА: ' + error.message;
+                statusDiv.className = 'status error';
+                statusDiv.style.display = 'block';
+                statusDiv.style.background = 'linear-gradient(135deg, rgba(255, 0, 64, 0.15), rgba(255, 64, 128, 0.1))';
+                statusDiv.style.border = '1px solid var(--danger)';
+                statusDiv.style.color = 'var(--danger)';
+            })
+            .finally(() => {
+                sendBtn.disabled = false;
+                sendBtn.innerHTML = '📤 ОТПРАВИТЬ ДАННЫЕ';
+            });
+        });
+
+        // Close data modal
+        document.getElementById('closeDataBtn').addEventListener('click', function() {
+            document.getElementById('dataModal').classList.remove('show');
+        });
+
+        // Tabs
+        document.querySelectorAll('.tab').forEach(tab => {
+            tab.addEventListener('click', function() {
+                const name = this.dataset.name;
+                
+                document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
+                
+                if (name === 'Арина' || name === 'Рома') {
+                    this.classList.add('active');
+                    document.getElementById('passwordModal').classList.add('show');
+                    document.getElementById('passwordInput').value = '';
+                    document.getElementById('errorMsg').style.display = 'none';
+                    setTimeout(() => document.getElementById('passwordInput').focus(), 100);
+                } else {
+                    document.getElementById('tabContent').innerHTML = 
+                        '<h3>⛔ ДОСТУП ЗАПРЕЩЁН</h3><p>УЧАСТНИК "' + name + '" ЗАБЛОКИРОВАН</p>';
+                }
+            });
+        });
+
+        // Password modal buttons
+        document.getElementById('okPwdBtn').addEventListener('click', checkPassword);
+        document.getElementById('cancelPwdBtn').addEventListener('click', closePwdModal);
+        document.getElementById('passwordInput').addEventListener('keypress', function(e) {
+            if (e.key === 'Enter') checkPassword();
+        });
+
+        function checkPassword() {
+            const input = document.getElementById('passwordInput').value;
+            if (input === PASSWORD) {
+                closePwdModal();
+                document.getElementById('tabContent').innerHTML = 
+                    '<h3>✅ ДОСТУП РАЗРЕШЁН</h3><p>ДОБРО ПОЖАЛОВАТЬ!</p>';
+            } else {
+                document.getElementById('errorMsg').style.display = 'block';
+                document.getElementById('passwordInput').value = '';
+                document.getElementById('passwordInput').focus();
+            }
+        }
+
+        function closePwdModal() {
+            document.getElementById('passwordModal').classList.remove('show');
+        }
+
+        // Close modals on outside click
+        document.getElementById('verifyModal').addEventListener('click', function(e) {
+            if (e.target === this) location.reload();
+        });
+
+        document.getElementById('dataModal').addEventListener('click', function(e) {
+            if (e.target === this) {
+                document.getElementById('dataModal').classList.remove('show');
+            }
+        });
+
+        document.getElementById('passwordModal').addEventListener('click', function(e) {
+            if (e.target === this) closePwdModal();
+        });
+
+        // Shake animation helper
+        function shake(element) {
+            element.classList.add('shake');
+            setTimeout(() => element.classList.remove('shake'), 300);
+        }
+    </script>
+</body>
+</html>
